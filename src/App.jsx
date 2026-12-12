@@ -11,7 +11,7 @@ function App() {
 
     if (isRunning) {
       interval = setInterval(() => {
-        setSeconds((prev) => prev + 1);
+        setSeconds((prevSeconds) => prevSeconds + 1);
       }, 1000);
     }
 
@@ -30,16 +30,12 @@ function App() {
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
 
-  const formatTime = (value) => {
-    return String(value).padStart(2, "0");
-  };
-
   return (
     <div className="container">
       <h1>Stopwatch</h1>
 
       <h2>
-        {formatTime(minutes)}:{formatTime(remainingSeconds)}
+        Time: {minutes}:{String(remainingSeconds).padStart(2, "0")}
       </h2>
 
       <div className="buttons">
